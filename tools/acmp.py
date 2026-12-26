@@ -119,6 +119,17 @@ def lang(n, path):
 
 def submit(n, path):
     login()
+    page, ref = request(f"/index.asp?main=task&id_task={n}")
+    forms = re.findall(r"""<form\b[^>]*?\baction\s*=\s*["']?([^\s"'>]+)""", page, re.I)
+    for form in forms:
+        action = urllib.parse.urlsplit(urllib.parse.urljoin(ref, html.unescape(form)))
+        params = urllib.parse.parse_qs(action.query)
+        if (action.scheme == "https" and action.netloc == "acmp.ru"
+                and action.path == "/index.asp" and params.get("main") == ["update"]
+                and params.get("mode") == ["upload"] and params.get("id_task") == [str(n)]):
+            break
+    else:
+        sys.exit("Upload form unavailable for this task. Check login.")
     code = lang(n, path)
     before = max((int(r[0]) for r in rows(n)), default=0)
     src = Path(path).read_text()
@@ -129,15 +140,21 @@ def submit(n, path):
     parts.append(f'--{b}\r\nContent-Disposition: form-data; name="fname"; filename=""\r\nContent-Type: application/octet-stream\r\n\r\n\r\n')
     parts.append(f"--{b}--\r\n")
     data = "".join(parts).encode(ENC, "replace")
-    request(f"/index.asp?main=update&mode=upload&id_task={n}", data,
+    reply, url = request(action.path + "?" + action.query, data,
             {"Content-Type": f"multipart/form-data; boundary={b}",
-             "Referer": f"{BASE}/index.asp?main=task&id_task={n}"})
+             "Origin": BASE, "Referer": ref})
+    print("Upload response:", urllib.parse.parse_qs(urllib.parse.urlsplit(url).query).get("main"), flush=True)
+    p = Text()
+    p.feed(reply)
+    for line in "".join(p.out).splitlines():
+        if re.search(r"ошибка|слишком|не удалось|запрещ|подождите|отклонен", line, re.I):
+            print(line.strip()[:250], flush=True)
     for _ in range(60):
         time.sleep(3)
         new = [r for r in rows(n) if int(r[0]) > before]
         if new:
             verdict = new[0][5].lower()
-            if not any(w in verdict for w in PENDING):
+            if verdict == "compilation error" or not any(w in verdict for w in PENDING):
                 print(" | ".join(new[0]))
                 return
     new = [r for r in rows(n) if int(r[0]) > before]
