@@ -9,7 +9,7 @@ Some tasks also have solutions in other languages (`.cpp`, `.pas`, `.go`).
 1. Sync: `git fetch origin`. Work on the branch `next_tasks`: check it out from `origin/next_tasks` if it exists, otherwise create it from `origin/main`. Then `git merge --no-edit origin/main` so tools and rules are current.
 2. Pick the task: `python3 tools/acmp.py next` prints the smallest number > 100 without a `NNN.*` file.
 3. Read it: `python3 tools/acmp.py task N`. If it prints `IMAGE:` lines and the statement depends on a picture, download it (`curl -s -o /tmp/img.gif URL`) and look at it.
-4. Solve in Python 3 or C++ (whichever is more convenient for the task) following the code rules below. Test on every example from the statement; add a brute-force check when unsure.
+4. Solve in Python 3 or C++ (whichever is more convenient for the task) following the code rules below. Run local tests only when the problem is complex and you are unsure about correctness, or when the user explicitly requests them.
 5. Submit: `python3 tools/acmp.py submit N RANGE/NNN.py` or `NNN.cpp` (needs `ACMP_LOGIN` / `ACMP_PASSWORD` in the environment). It prints the verdict row.
    On anything other than `Accepted`, fix and resubmit. If the tool says the submission was not registered, wait ~5 minutes (acmp drops bursts) and retry once.
 6. Commit only the accepted file to `next_tasks` with message `NNN` and push it.
@@ -23,7 +23,7 @@ Some tasks also have solutions in other languages (`.cpp`, `.pas`, `.go`).
 
 0. Correct.
 1. Fits the time/memory limits. The acmp judge is ~4x slower than a laptop for Python: budget local run time at ≤ 1/4 of the limit; prefer C-level work (`map`, `accumulate`, big-int bit tricks) over Python loops; hardcode a precomputed table when the input space is tiny.
-   If Python is too slow or awkward for the task, write it in C++ instead (`NNN.cpp`, test locally with `g++ -O2 -std=c++17`).
+   If Python is too slow or awkward for the task, write it in C++ instead (`NNN.cpp`, when needed, compile with `g++ -O2 -std=c++17`).
 2. Everything else. Short code is not a goal: plain, readable code with normal formatting is fine.
 
 Known acmp quirks:
