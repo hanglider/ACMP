@@ -9,7 +9,7 @@ Some tasks also have solutions in other languages (`.cpp`, `.pas`, `.go`).
 1. Sync: `git fetch origin`. Work on the branch `next_tasks`: check it out from `origin/next_tasks` if it exists, otherwise create it from `origin/main`. Then `git merge --no-edit origin/main` so tools and rules are current.
 2. Pick the task: `python3 tools/acmp.py next` prints the smallest number > 100 without a `NNN.*` file.
 3. Read it: `python3 tools/acmp.py task N`. If it prints `IMAGE:` lines and the statement depends on a picture, download it (`curl -s -o /tmp/img.gif URL`) and look at it.
-4. Solve in Python 3 or C++ (whichever is more convenient for the task) following the code rules below. Run local tests only when the problem is complex and you are unsure about correctness, or when the user explicitly requests them.
+4. Solve in Python 3 or C++ (whichever is more convenient for the task) following the code rules below. Use the difficulty percentage shown on ACMP. Skip local tests below 55%. At 55% or higher, run local tests only as needed. Always verify the Accepted verdict on ACMP.
 5. Submit: `python3 tools/acmp.py submit N RANGE/NNN.py` or `NNN.cpp` (needs `ACMP_LOGIN` / `ACMP_PASSWORD` in the environment). It prints the verdict row.
    On anything other than `Accepted`, fix and resubmit. If the tool says the submission was not registered, wait ~5 minutes (acmp drops bursts) and retry once.
 6. Commit only the accepted file to `next_tasks` with message `NNN` and push it.
