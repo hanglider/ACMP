@@ -1,7 +1,7 @@
 # ACMP solutions
 
 Solutions to acmp.ru tasks, one file per task: `NNN.py` or `NNN.cpp` (task number zero-padded to 3 digits, e.g. `056.py`).
-GitHub shows at most 1000 files per directory, so finished ranges live in subfolders (e.g. `901-1000/`); new tasks go to the root.
+Store each solution in its 100-task range (e.g. `1-100/056.py`, `1001-1100/1001.py`). Update the folder README and root progress table by unique task number. Start the squash title with the folder count (e.g. `98/100`) so GitHub displays it beside the folder.
 Some tasks also have solutions in other languages (`.cpp`, `.pas`, `.go`).
 
 ## Solving one task (the scheduled routine does exactly this, once per run)
@@ -10,7 +10,7 @@ Some tasks also have solutions in other languages (`.cpp`, `.pas`, `.go`).
 2. Pick the task: `python3 tools/acmp.py next` prints the smallest number > 100 without a `NNN.*` file.
 3. Read it: `python3 tools/acmp.py task N`. If it prints `IMAGE:` lines and the statement depends on a picture, download it (`curl -s -o /tmp/img.gif URL`) and look at it.
 4. Solve in Python 3 or C++ (whichever is more convenient for the task) following the code rules below. Test on every example from the statement; add a brute-force check when unsure.
-5. Submit: `python3 tools/acmp.py submit N NNN.py` or `NNN.cpp` (needs `ACMP_LOGIN` / `ACMP_PASSWORD` in the environment). It prints the verdict row.
+5. Submit: `python3 tools/acmp.py submit N RANGE/NNN.py` or `NNN.cpp` (needs `ACMP_LOGIN` / `ACMP_PASSWORD` in the environment). It prints the verdict row.
    On anything other than `Accepted`, fix and resubmit. If the tool says the submission was not registered, wait ~5 minutes (acmp drops bursts) and retry once.
 6. Commit only the accepted file to `next_tasks` with message `NNN` and push it.
 7. Batch merge: when `next_tasks` holds 10 new task files compared to `origin/main`:
