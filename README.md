@@ -2,7 +2,7 @@
 
 Solved tasks from [acmp](https://acmp.ru/index.asp?main=tasks) this is our digital heritage, we don't claim anything.
 
-There are currently 1121 tasks here.
+There are currently 1125 tasks here.
 
 ## Progress by task number
 
@@ -31,6 +31,6 @@ Each task counts once, including tasks with multiple solutions. The denominator 
 | [1801-1900](1801-1900/) | 16/100 |
 | [1901-2000](1901-2000/) | 0/100 |
 | [2001-2100](2001-2100/) | 3/100 |
-| [2101-2200](2101-2200/) | 10/100 |
-| [2201-2300](2201-2300/) | 8/100 |
-| [2301-2400](2301-2400/) | 3/100 |
+| [2101-2200](2101-2200/) | 12/100 |
+| [2201-2300](2201-2300/) | 9/100 |
+| [2301-2400](2301-2400/) | 4/100 |
